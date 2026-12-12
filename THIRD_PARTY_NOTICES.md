@@ -21,3 +21,7 @@ The reviewer adds an entry before the work that uses it is merged.
   company licence from Remotion. This kit is built with Remotion.
 - React, React DOM: MIT
 - Zod: MIT
+- `@remotion/google-fonts` 4.0.549: MIT. Loads the eight brand fonts from Google
+  Fonts at render time (`video/src/parts/fonts.ts`).
+- `@remotion/layout-utils` 4.0.549: MIT. `measureText`, used to measure text for
+  line fitting (`video/src/parts/measure.ts`).

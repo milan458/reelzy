@@ -38,6 +38,33 @@ when a source file is missing. Settle together with the item above.
   1.9x in one frame). Judge on real stills whether zooms feel abrupt; the
   numbers live in `video/src/motion.ts`.
 
+## Task 7a look choices for Milan to judge
+
+Preview them with `npm run studio` (folder "parts") or as stills of
+`part-phone`, `part-hook`, `part-caption` and `part-endcard`. Choices the look
+sheet left open, all starting values:
+
+- Hook and caption pill are left-aligned at x 72 and vertically centred in the
+  words band.
+- Accent tint behind the phone: centre (540, 1100), radius 760 px
+  (`BACKDROP_TINT` in `video/src/parts/Backdrop.tsx`).
+- End card: icon 220 px with radius 48, gaps 40 and 36, CTA pill padding
+  22 x 44. The CTA text takes whichever of the brand's text and background
+  colours contrasts more with the accent (dark text on the sample purple).
+- With no brand icon, the end card draws an accent square with the name's
+  first letter.
+- Credit line text is a placeholder, "Edited with Video Kit", until the product
+  has a name (`CREDIT_TEXT` in `video/src/parts/EndCard.tsx`).
+- A font that lacks a weight renders at its nearest real weight (Bebas Neue and
+  Instrument Serif at 400), never a browser-faked bold.
+
+## Fonts in a cloud workspace
+
+Chrome there rejects the egress gateway's certificate on fonts.gstatic.com, so
+font stills fail with `ERR_CERT_AUTHORITY_INVALID`. A scratch NSS store built
+from the workspace CA bundle, with `HOME` pointed at it for the render, works;
+nothing in the project changes. Not expected on a Mac.
+
 ## Resolved
 
 - First render (12 Dec 2026, cloud workspace with Chromium headless shell

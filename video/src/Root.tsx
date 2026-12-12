@@ -1,13 +1,32 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
 import { z } from "zod";
 import { DEFAULT_BRAND, DEFAULT_PLANS } from "./defaults";
 import { Placeholder } from "./formats/Placeholder";
-import { secondsToFrames } from "./motion";
+import { REFERENCE_FPS, secondsToFrames } from "./motion";
+import {
+  PREVIEW_FRAMES,
+  PartCaption,
+  PartEndCard,
+  PartHook,
+  PartPhone,
+  captionDefaults,
+  captionSchema,
+  endCardDefaults,
+  endCardSchema,
+  hookDefaults,
+  hookSchema,
+  phoneDefaults,
+  phoneSchema,
+} from "./parts/preview/Previews";
+import { CANVAS } from "./theme";
 import { BrandSchema, FORMAT_IDS, PlanSchema, finishedSeconds, formatMismatch, outputSize } from "./schema";
 
 const PropsSchema = z.object({ plan: PlanSchema, brand: BrandSchema });
 type Props = z.infer<typeof PropsSchema>;
+
+/** The look sheet is written at this rate. */
+const PREVIEW_FPS = REFERENCE_FPS;
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -43,5 +62,47 @@ export const RemotionRoot: React.FC = () => (
         />
       );
     })}
+    <Folder name="parts">
+      <Composition
+        id="part-phone"
+        component={PartPhone}
+        schema={phoneSchema}
+        defaultProps={phoneDefaults}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        fps={PREVIEW_FPS}
+        durationInFrames={PREVIEW_FRAMES.phone}
+      />
+      <Composition
+        id="part-hook"
+        component={PartHook}
+        schema={hookSchema}
+        defaultProps={hookDefaults}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        fps={PREVIEW_FPS}
+        durationInFrames={PREVIEW_FRAMES.hook}
+      />
+      <Composition
+        id="part-caption"
+        component={PartCaption}
+        schema={captionSchema}
+        defaultProps={captionDefaults}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        fps={PREVIEW_FPS}
+        durationInFrames={PREVIEW_FRAMES.caption}
+      />
+      <Composition
+        id="part-endcard"
+        component={PartEndCard}
+        schema={endCardSchema}
+        defaultProps={endCardDefaults}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        fps={PREVIEW_FPS}
+        durationInFrames={PREVIEW_FRAMES.endcard}
+      />
+    </Folder>
   </>
 );
