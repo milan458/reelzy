@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "format": "demo-reel",
+  "output": { "aspect": "9:16", "fps": 30, "maxSeconds": 30 },
+  "sources": {
+    "rec1": {
+      "path": "/home/claude/video-kit/testdata/rec-01-iphone-web.mp4",
+      "kind": "screen",
+      "width": 1206,
+      "height": 2622,
+      "duration": 16.34,
+      "hasAudio": true
+    }
+  },
+  "hook": { "text": "Nine looks, one command each", "holdSeconds": 2 },
+  "scenes": [
+    {
+      "id": "s1",
+      "source": "rec1",
+      "start": 1.0,
+      "end": 4.6,
+      "beat": "HOOK",
+      "reason": "Opens on the skills heading scrolling into view.",
+      "caption": { "text": "Every look is a full recipe", "emphasis": "recipes" },
+      "zooms": [
+        { "at": 14.2, "hold": 1.6, "rect": { "x": 0.05, "y": 0.32, "w": 0.9, "h": 0.2 }, "scale": 1.5 }
+      ]
+    },
+    {
+      "id": "s2",
+      "source": "rec1",
+      "start": 4.6,
+      "end": 8.4,
+      "beat": "STEP",
+      "colour": "red",
+      "reason": "Shows the grid of looks.",
+      "caption": { "text": "Pick one and type its name", "emphasis": "one" }
+    }
+  ],
+  "captions": { "mode": "step" },
+  "audio": { "music": "bed-01", "keepSourceAudio": false, "sounds": true },
+  "endCard": { "headline": "Sample app", "cta": "Try it free", "seconds": 2.5 }
+}

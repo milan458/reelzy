@@ -46,7 +46,8 @@ The format is independent of the rendering engine. Nothing in it names Remotion.
 | `maxSeconds` | number | Upper limit for the finished video, 5 to 90 |
 
 Pixel sizes come from the aspect: 1080 x 1920, 1920 x 1080, 1080 x 1080.
-`store-preview` overrides them with Apple's accepted sizes.
+`store-preview` uses Apple's accepted sizes instead: 886 x 1920 for `9:16` and
+1920 x 886 for `16:9`. It does not allow `1:1`.
 
 ### Source
 
@@ -73,7 +74,7 @@ The hook plays over the start of the first scene. It adds no time of its own.
 | --- | --- | --- | --- |
 | `id` | string | yes | Unique within the plan |
 | `source` | string | yes | A key of `sources` |
-| `start`, `end` | number | yes | Source seconds; `0 <= start < end <= duration`; a scene lasts at least 0.8 s after speed |
+| `start`, `end` | number | yes | Source seconds; `0 <= start < end <= duration`; a scene lasts at least 0.8 s after speed. For an `image` source, `start` is 0, `end` is the seconds on screen (0.8 to 8) and `speed` must be absent or 1 |
 | `beat` | string | yes | `HOOK`, `STEP`, `PAYOFF` or `CTA` |
 | `reason` | string | yes | One sentence on why this part was kept. For review; never shown |
 | `speed` | number | no | 1 to 3. Default 1. Use above 1 for typing and loading |
@@ -126,6 +127,8 @@ Levels, ducking and final loudness are fixed in the template.
 4. When `captions.mode` is `step`, at least one scene has a caption.
 5. `store-preview` has finished length from 15 to 30 s, no `endCard`, no zoom
    with `scale` above 1.5.
+6. A plan is rendered only by the template named in its `format`. Rendering a
+   plan with another template fails with a message naming both.
 
 Each failed rule reports the path to the bad value and the rule in plain
 words, for example: `scenes[2].zooms[0].at: 14.2 is after the scene ends (12.5)`.
