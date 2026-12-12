@@ -52,6 +52,12 @@ npm run ingest -- <recording> --out <folder>
 
 `ffmpeg` and `ffprobe` must be on PATH. They are never added as packages.
 
+In a cloud workspace where Remotion cannot download its own browser, pass the
+pre-installed one to `still`, `render` and `studio`:
+`--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
+(the folder name may differ; look under `/opt/pw-browsers`). `testdata/` can
+hold a synthetic stand-in made with ffmpeg; it is ignored by git.
+
 ## First session on the Mac
 
 The work so far was done in a cloud workspace that could not render video or

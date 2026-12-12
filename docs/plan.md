@@ -1,6 +1,6 @@
 # Plan and task state
 
-Updated: 13 Dec 2026. The reviewer updates this file when a task changes state.
+Updated: 12 Dec 2026 (cloud workspace, render check). The reviewer updates this file when a task changes state.
 
 ## Who does what
 
@@ -34,12 +34,12 @@ State: done, review (handed in, being checked), ready, blocked.
 | # | Task | Who | State | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Plan and brand file format; look sheet for the Screen demo reel | Reviewer | done; look sheet awaits Milan's approval | Format covers trims, zooms, captions, audio, output size |
-| 2 | Project scaffold with validation, motion and theme data | coder | done, not yet rendered | A sample plan renders a placeholder video in 9:16 |
-| 3 | Footage reader: facts, sampled frames, transcript wrapper | coder | done, real transcription untested | Three test recordings each produce frames and a word-timed transcript |
+| 2 | Project scaffold with validation, motion and theme data | coder | done; renders (cloud workspace) | A sample plan renders a placeholder video in 9:16 |
+| 3 | Footage reader: facts, sampled frames, transcript wrapper | coder | done; flags checked against whisper.cpp, a speech run still due | Three test recordings each produce frames and a word-timed transcript |
 | 4 | Landing page, checkout and unlock page | coder | blocked: needs the product name and a Dodo Payments account | A test purchase issues a key; the unlock page releases the download |
 | 5 | Zoom detector for recordings with no tap data | coder-hard | blocked: needs five test recordings | On five recordings, at least 8 in 10 proposed zoom regions are right against before and after stills |
-| 6 | Zoom and pan camera | coder | done as maths and tests; `ZoomPan.tsx` not yet rendered | Zooms chain without snapping |
-| 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | ready once the first render works on the Mac | Each part renders alone from sample data and follows the look sheet |
+| 6 | Zoom and pan camera | coder | done; `ZoomPan.tsx` rendered and checked | Zooms chain without snapping |
+| 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | in progress (7a visual parts, 7b sound cues) | Each part renders alone from sample data and follows the look sheet |
 | 8 | Screen demo reel template | coder-hard | after 5, 6, 7 | Five test recordings render with no hand edits and pass the look sheet |
 | 9 | Self-review step: one still per beat, checklist, loudness check | coder | after 8 | A planted fault, a caption over the key area, is caught and fixed |
 | 10 | Skill instructions for `/demo-reel` and `/brand-setup`, with install steps | coder, edited by reviewer | after 8 | A fresh Claude Code session installs and renders from the instructions alone |
