@@ -1,0 +1,13 @@
+{
+  "streams": [
+    {
+      "index": 1, "codec_type": "video", "codec_name": "hevc",
+      "width": 1206, "height": 2622,
+      "r_frame_rate": "60/1", "avg_frame_rate": "144900/2453",
+      "duration": "16.336667",
+      "side_data_list": []
+    },
+    { "index": 0, "codec_type": "audio", "codec_name": "aac" }
+  ],
+  "format": { "duration": "16.340000" }
+}

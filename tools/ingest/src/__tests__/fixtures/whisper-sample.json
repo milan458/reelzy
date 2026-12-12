@@ -1,0 +1,25 @@
+{
+  "systeminfo": "hand-written fixture",
+  "model": { "type": "base" },
+  "params": { "language": "auto" },
+  "result": { "language": "en" },
+  "transcription": [
+    { "timestamps": { "from": "00:00:00,000", "to": "00:00:00,320" }, "offsets": { "from": 0, "to": 320 }, "text": " [_BEG_]" },
+    { "timestamps": { "from": "00:00:00,320", "to": "00:00:00,640" }, "offsets": { "from": 320, "to": 640 }, "text": " Hello" },
+    { "timestamps": { "from": "00:00:00,640", "to": "00:00:00,720" }, "offsets": { "from": 640, "to": 720 }, "text": "," },
+    { "timestamps": { "from": "00:00:00,720", "to": "00:00:01,000" }, "offsets": { "from": 720, "to": 1000 }, "text": " and" },
+    { "timestamps": { "from": "00:00:01,000", "to": "00:00:01,300" }, "offsets": { "from": 1000, "to": 1300 }, "text": " wel" },
+    { "timestamps": { "from": "00:00:01,300", "to": "00:00:01,600" }, "offsets": { "from": 1300, "to": 1600 }, "text": "come" },
+    { "timestamps": { "from": "00:00:01,600", "to": "00:00:01,900" }, "offsets": { "from": 1600, "to": 1900 }, "text": " to" },
+    { "timestamps": { "from": "00:00:01,900", "to": "00:00:02,200" }, "offsets": { "from": 1900, "to": 2200 }, "text": " Day" },
+    { "timestamps": { "from": "00:00:02,200", "to": "00:00:02,500" }, "offsets": { "from": 2200, "to": 2500 }, "text": "Zero" },
+    { "timestamps": { "from": "00:00:02,500", "to": "00:00:02,600" }, "offsets": { "from": 2500, "to": 2600 }, "text": "." },
+    { "timestamps": { "from": "00:00:02,600", "to": "00:00:04,000" }, "offsets": { "from": 2600, "to": 4000 }, "text": " [BLANK_AUDIO]" },
+    { "timestamps": { "from": "00:00:04,000", "to": "00:00:04,100" }, "offsets": { "from": 4000, "to": 4100 }, "text": " " },
+    { "timestamps": { "from": "00:00:04,100", "to": "00:00:04,400" }, "offsets": { "from": 4100, "to": 4400 }, "text": " It" },
+    { "timestamps": { "from": "00:00:04,400", "to": "00:00:04,500" }, "offsets": { "from": 4400, "to": 4500 }, "text": "'s" },
+    { "timestamps": { "from": "00:00:04,500", "to": "00:00:04,900" }, "offsets": { "from": 4500, "to": 4900 }, "text": " (music)" },
+    { "timestamps": { "from": "00:00:04,900", "to": "00:00:05,300" }, "offsets": { "from": 4900, "to": 5300 }, "text": " free" },
+    { "timestamps": { "from": "00:00:05,300", "to": "00:00:05,400" }, "offsets": { "from": 5300, "to": 5400 }, "text": "!" }
+  ]
+}

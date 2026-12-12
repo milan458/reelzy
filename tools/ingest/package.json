@@ -1,0 +1,21 @@
+{
+  "name": "video-kit-ingest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Footage reader: facts, low-res frames, audio levels and a word-timed transcript for a screen recording.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "ingest": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
