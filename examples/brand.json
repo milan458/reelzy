@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Sample app",
+  "tagline": "A placeholder brand for tests",
+  "colors": {
+    "background": "#0B0B10",
+    "text": "#FFFFFF",
+    "accent": "#7C5CFF",
+    "surface": "#1A1A22"
+  },
+  "fonts": { "display": "Inter Tight", "body": "Inter" },
+  "storeUrl": "https://example.com/app",
+  "handle": "@sampleapp"
+}

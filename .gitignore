@@ -1,0 +1,7 @@
+node_modules/
+testdata/
+out/
+*.mp4
+*.mov
+.DS_Store
+dist/
