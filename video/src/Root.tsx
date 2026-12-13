@@ -19,6 +19,7 @@ import {
   phoneDefaults,
   phoneSchema,
 } from "./parts/preview/Previews";
+import { PartSound, SOUND_PREVIEW_FRAMES, soundDefaults, soundSchema } from "./parts/preview/PartSound";
 import { CANVAS } from "./theme";
 import { BrandSchema, FORMAT_IDS, PlanSchema, finishedSeconds, formatMismatch, outputSize } from "./schema";
 
@@ -102,6 +103,16 @@ export const RemotionRoot: React.FC = () => (
         height={CANVAS.height}
         fps={PREVIEW_FPS}
         durationInFrames={PREVIEW_FRAMES.endcard}
+      />
+      <Composition
+        id="part-sound"
+        component={PartSound}
+        schema={soundSchema}
+        defaultProps={soundDefaults}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        fps={PREVIEW_FPS}
+        durationInFrames={SOUND_PREVIEW_FRAMES}
       />
     </Folder>
   </>
