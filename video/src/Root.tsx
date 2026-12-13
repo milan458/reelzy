@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { z } from "zod";
 import { DEFAULT_BRAND, DEFAULT_PLANS } from "./defaults";
+import { DemoReel } from "./formats/DemoReel";
 import { Placeholder } from "./formats/Placeholder";
 import { REFERENCE_FPS, secondsToFrames } from "./motion";
 import {
@@ -21,9 +22,10 @@ import {
 } from "./parts/preview/Previews";
 import { PartSound, SOUND_PREVIEW_FRAMES, soundDefaults, soundSchema } from "./parts/preview/PartSound";
 import { CANVAS } from "./theme";
-import { BrandSchema, FORMAT_IDS, PlanSchema, finishedSeconds, formatMismatch, outputSize } from "./schema";
+import { BrandSchema, FORMAT_IDS, MediaSchema, PlanSchema, finishedSeconds, formatMismatch, outputSize } from "./schema";
 
-const PropsSchema = z.object({ plan: PlanSchema, brand: BrandSchema });
+// media: staged file names under public/, set by `npm run reel`.
+const PropsSchema = z.object({ plan: PlanSchema, brand: BrandSchema, media: MediaSchema.optional() });
 type Props = z.infer<typeof PropsSchema>;
 
 /** The look sheet is written at this rate. */
@@ -40,7 +42,7 @@ export const RemotionRoot: React.FC = () => (
         <Composition<typeof PropsSchema, Props>
           key={id}
           id={id}
-          component={Placeholder}
+          component={id === "demo-reel" ? DemoReel : Placeholder}
           schema={PropsSchema}
           defaultProps={defaultProps}
           width={size.width}

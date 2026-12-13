@@ -35,6 +35,8 @@ export interface CameraTimeline {
   /** Scene length L in output seconds. */
   readonly duration: number;
   readonly segments: readonly CameraSegment[];
+  /** Present (false) only when built with `clampToFrame: false`; cameraAt then leaves centres unclamped. */
+  readonly clampToFrame?: false;
 }
 
 /** The parts of a scene the camera reads. A parsed plan Scene fits. */
@@ -46,6 +48,20 @@ export type CameraScene = Pick<Scene, "start" | "end" | "speed"> & {
     readonly scale: number;
   }>;
 };
+
+/** One zoom as the camera reads it. */
+export type CameraZoom = NonNullable<CameraScene["zooms"]>[number];
+
+/**
+ * Options for cameras whose viewport is not the source frame (for example a camera that moves a
+ * whole phone layer on the canvas). Omitted, the camera behaves exactly as before.
+ */
+export interface CameraOptions {
+  /** Camera state for a zoom. Default: the rect fits the viewport and the viewport stays in the frame. */
+  readonly target?: (zoom: CameraZoom) => CameraState;
+  /** Keep the viewport inside the frame while moving. Default true. */
+  readonly clampToFrame?: boolean;
+}
 
 /** Move durations in output seconds. Defaults come from motion.ts. */
 export interface CameraDurations {
@@ -86,11 +102,13 @@ function targetFor(zoom: NonNullable<CameraScene["zooms"]>[number]): CameraState
 }
 
 /** Scale geometrically, centre linearly, then re-clamp the centre. k is eased progress. */
-function interpolate(a: CameraState, b: CameraState, k: number): CameraState {
+function interpolate(a: CameraState, b: CameraState, k: number, clampFrame = true): CameraState {
   if (k <= 0) return a;
   if (k >= 1) return b;
   const scale = a.scale * Math.pow(b.scale / a.scale, k);
-  return clampCentre(scale, a.cx + (b.cx - a.cx) * k, a.cy + (b.cy - a.cy) * k);
+  const cx = a.cx + (b.cx - a.cx) * k;
+  const cy = a.cy + (b.cy - a.cy) * k;
+  return clampFrame ? clampCentre(scale, cx, cy) : Object.freeze({ scale, cx, cy });
 }
 
 const easers: Record<CurveName, (t: number) => number> = {
@@ -99,12 +117,12 @@ const easers: Record<CurveName, (t: number) => number> = {
   exit: curve("exit"),
 };
 
-function segmentStateAt(seg: CameraSegment, t: number): CameraState {
+function segmentStateAt(seg: CameraSegment, t: number, clampFrame = true): CameraState {
   if (seg.curve === null) return seg.fromState;
   const span = seg.moveEnd - seg.from;
   if (span <= 0) return seg.toState;
   const progress = clamp((t - seg.from) / span, 0, 1);
-  return interpolate(seg.fromState, seg.toState, clamp(easers[seg.curve](progress), 0, 1));
+  return interpolate(seg.fromState, seg.toState, clamp(easers[seg.curve](progress), 0, 1), clampFrame);
 }
 
 /**
@@ -112,7 +130,13 @@ function segmentStateAt(seg: CameraSegment, t: number): CameraState {
  * `durations` exists so tests can exercise rule 5, which the real durations never trigger;
  * production callers omit it.
  */
-export function buildSceneCamera(scene: CameraScene, durations: CameraDurations = defaultDurations()): CameraTimeline {
+export function buildSceneCamera(
+  scene: CameraScene,
+  durations: CameraDurations = defaultDurations(),
+  options: CameraOptions = {},
+): CameraTimeline {
+  const clampFrame = options.clampToFrame !== false;
+  const targetOf = options.target ?? targetFor;
   const L = Math.max(0, (scene.end - scene.start) / scene.speed);
   const zooms = scene.zooms ?? [];
   const segments: CameraSegment[] = [];
@@ -140,7 +164,7 @@ export function buildSceneCamera(scene: CameraScene, durations: CameraDurations 
     });
     segments.push(seg);
     // After a cut-short move the camera is wherever it had got to.
-    state = to >= moveEnd - EPS ? toState : segmentStateAt(seg, to);
+    state = to >= moveEnd - EPS ? toState : segmentStateAt(seg, to, clampFrame);
     cursor = to;
   };
 
@@ -150,7 +174,7 @@ export function buildSceneCamera(scene: CameraScene, durations: CameraDurations 
   zooms.forEach((zoom, i) => {
     const a = (zoom.at - scene.start) / scene.speed;
     const e = a + zoom.hold / scene.speed;
-    const target = targetFor(zoom);
+    const target = targetOf(zoom);
 
     if (!arrived) {
       const inStart = Math.max(0, a - durations.zoomIn);
@@ -170,7 +194,7 @@ export function buildSceneCamera(scene: CameraScene, durations: CameraDurations 
     if (next && aNext - e < PAN_JOIN_GAP_SECONDS) {
       // Rule 4: no zoom out. Hold, then pan so that the move arrives at aNext. The pan may start
       // during the hold (p >= a); if aNext - a is shorter than the pan, the pan is shortened.
-      const nextTarget = targetFor(next);
+      const nextTarget = targetOf(next);
       push("hold", Math.max(a, aNext - durations.pan), target, null);
       state = target;
       push("pan", aNext, nextTarget, "pan");
@@ -192,7 +216,8 @@ export function buildSceneCamera(scene: CameraScene, durations: CameraDurations 
   const last = segments[segments.length - 1] as CameraSegment;
   if (last.to !== L) segments[segments.length - 1] = Object.freeze({ ...last, to: L, moveEnd: last.curve === null ? L : last.moveEnd });
 
-  return Object.freeze({ duration: L, segments: Object.freeze(segments) });
+  const frozen = Object.freeze(segments);
+  return Object.freeze(clampFrame ? { duration: L, segments: frozen } : { duration: L, segments: frozen, clampToFrame: false as const });
 }
 
 function segmentAt(timeline: CameraTimeline, t: number): CameraSegment {
@@ -207,7 +232,7 @@ function segmentAt(timeline: CameraTimeline, t: number): CameraSegment {
 /** Camera state at output time t, clamped to 0..L. */
 export function cameraAt(timeline: CameraTimeline, t: number): CameraState {
   const time = clamp(t, 0, timeline.duration);
-  return segmentStateAt(segmentAt(timeline, time), time);
+  return segmentStateAt(segmentAt(timeline, time), time, timeline.clampToFrame !== false);
 }
 
 /** True inside in, out and pan segments. */

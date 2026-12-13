@@ -382,3 +382,65 @@ describe("contrastRatio", () => {
     expect(contrastRatio("#123456", "#123456")).toBeCloseTo(1, 5);
   });
 });
+
+describe("demo-reel: no first-scene zoom while the hook is on screen", () => {
+  const messagesAt = (plan: Json, path: string) => {
+    const result = validatePlan(plan);
+    return result.ok ? [] : result.errors.filter((e) => e.path === path).map((e) => e.message);
+  };
+
+  it("passes a zoom whose zoom in starts as the hook ends", () => {
+    // Scene 1 starts at 1, hook 2 s, zoom in 0.8 s: the earliest at is 3.8.
+    const plan = clone();
+    expect(plan.scenes[0].zooms[0].at).toBe(3.8);
+    const result = validatePlan(plan);
+    expect(result.ok ? [] : result.errors).toEqual([]);
+  });
+
+  it("fails an earlier zoom with the exact earliest time", () => {
+    const plan = clone();
+    plan.scenes[0].zooms[0].at = 3.7;
+    expect(messagesAt(plan, "scenes[0].zooms[0].at")).toEqual([
+      "3.7 zooms in while the hook is on screen; use 3.8 or later, or remove the zoom",
+    ]);
+  });
+
+  it("gives the message for the old DayXero first scene", () => {
+    const plan = clone();
+    plan.scenes[0].start = 3.6;
+    plan.scenes[0].end = 6.2;
+    plan.scenes[0].zooms = [{ at: 5.2, hold: 0.8, rect: { x: 0.08, y: 0.56, w: 0.84, h: 0.14 }, scale: 1.6 }];
+    expect(messagesAt(plan, "scenes[0].zooms[0].at")).toEqual([
+      "5.2 zooms in while the hook is on screen; use 6.4 or later, or remove the zoom",
+    ]);
+  });
+
+  it("counts output seconds at a speed above 1", () => {
+    // Speed 1.5: the earliest at is 1 + 1.5 * (2 + 0.8) = 5.2 source seconds.
+    const plan = clone();
+    plan.scenes[0].end = 7;
+    plan.scenes[0].speed = 1.5;
+    plan.scenes[0].zooms[0] = { ...plan.scenes[0].zooms[0], at: 5.2, hold: 0.8 };
+    expect(messagesAt(plan, "scenes[0].zooms[0].at")).toEqual([]);
+    plan.scenes[0].zooms[0].at = 5.1;
+    expect(messagesAt(plan, "scenes[0].zooms[0].at")).toEqual([
+      "5.1 zooms in while the hook is on screen; use 5.2 or later, or remove the zoom",
+    ]);
+  });
+
+  it("follows the hook length and leaves later scenes and other formats alone", () => {
+    const plan = clone();
+    plan.hook.holdSeconds = 2.5;
+    expect(messagesAt(plan, "scenes[0].zooms[0].at")).toEqual([
+      "3.8 zooms in while the hook is on screen; use 4.3 or later, or remove the zoom",
+    ]);
+    const later = clone();
+    later.scenes[1].zooms[0].at = later.scenes[1].start; // a zoom at the very start of scene 2 is fine
+    expect(validatePlan(later).ok).toBe(true);
+    const teaser = clone();
+    teaser.format = "launch-teaser";
+    delete teaser.hook;
+    teaser.scenes[0].zooms[0].at = 1.2;
+    expect(messagesAt(teaser, "scenes[0].zooms[0].at")).toEqual([]);
+  });
+});

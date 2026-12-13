@@ -2,9 +2,12 @@
 // its own timing. Durations are stored as frames at the look sheet's reference
 // rate and converted with the composition's fps.
 import { Easing } from "remotion";
+import { REFERENCE_FPS, durationSeconds } from "./motion-data";
+import type { DurationName } from "./motion-data";
 
-/** The frame rate the look sheet's frame counts were written at. */
-export const REFERENCE_FPS = 30;
+// Duration data lives in motion-data.ts so that schema.ts can read it without loading Remotion.
+export { DURATIONS_AT_REFERENCE_FPS, REFERENCE_FPS, durationSeconds } from "./motion-data";
+export type { DurationName } from "./motion-data";
 
 export type CurveName = "enter" | "pan" | "exit";
 
@@ -14,25 +17,6 @@ export const CURVES: Record<CurveName, readonly [number, number, number, number]
   pan: [0.1, 0, 0.2, 1],
   exit: [0.4, 0, 1, 1],
 };
-
-/** Durations in frames at REFERENCE_FPS. Read them through durationFrames or durationSeconds. */
-export const DURATIONS_AT_REFERENCE_FPS = {
-  zoomIn: 24,
-  zoomOut: 18,
-  pan: 20,
-  hookWordIn: 12,
-  hookWordGap: 4,
-  hookOut: 8,
-  captionIn: 10,
-  captionOut: 6,
-  cutSettle: 8,
-  endCardIn: 14,
-  endCardStagger: 5,
-  whooshLead: 4,
-  musicFadeOut: 15,
-} as const;
-
-export type DurationName = keyof typeof DURATIONS_AT_REFERENCE_FPS;
 
 /** Distances and scales from the look sheet (pixels or ratios, not times). */
 export const MOTION_DISTANCES = {
@@ -52,11 +36,6 @@ export const MAX_STILL_SECONDS = 2;
 /** Seconds to frames at the given fps. The one place this rounding is done. */
 export function secondsToFrames(seconds: number, fps: number): number {
   return Math.round(seconds * fps);
-}
-
-/** A named duration in seconds. */
-export function durationSeconds(name: DurationName): number {
-  return DURATIONS_AT_REFERENCE_FPS[name] / REFERENCE_FPS;
 }
 
 /** A named duration in frames at the given fps. */

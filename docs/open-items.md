@@ -138,3 +138,22 @@ nothing in the project changes. Not expected on a Mac.
   in live mode.
 - The Netlify team requires a team login to view every project, so the site is
   private. Good while in test mode; must be made public before the presale.
+
+## Task 8 demo reel template
+
+- Built and reviewed on one recording (DayXero). Render with
+  `npm run reel -- <plan> <brand> out/x.mp4` (or `out/x.png --frame=N`). It
+  links sources into `video/public/.staged/` for the run, removes them after,
+  and sweeps runs older than an hour. A render takes about 50 s for 11.6 s here.
+- Not built yet: motion blur on the phone layer during zoom and pan (look
+  sheet). Planned as a follow-up once Milan has judged the motion.
+- Not rendered yet: `keepSourceAudio: true`, a music bed, macOS, Windows (the
+  copy fallback on a real Windows disk).
+- Plan rule 7 (no zoom under the hook) came from the first render; the example
+  plan and the defaults were moved to satisfy it.
+- A caption's entrance starts at opacity 0 on its scene's first frame. Accepted:
+  it is the look sheet's caption-in.
+- A render running over an hour could have its staged folder swept by a second
+  run started meanwhile. Unlikely at current lengths.
+- The DayXero recording shows "Good morning, Milan"; use a test account or a
+  different display name for anything public.

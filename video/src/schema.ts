@@ -1,6 +1,7 @@
 // Zod schemas for plan.json and brand.json, as specified in docs/plan-format.md (v1).
 // This module must not import Remotion: the validate CLI and the tests load it on its own.
 import { z } from "zod";
+import { durationSeconds } from "./motion-data";
 
 // ---------------------------------------------------------------------------
 // Constants taken from the format document
@@ -345,6 +346,15 @@ export function formatMismatch(plan: { format: string }, templateId: string): st
   return `plan format "${plan.format}" cannot be rendered by the "${templateId}" template`;
 }
 
+/**
+ * The earliest zoom.at (source seconds) in a demo-reel's first scene whose zoom in starts once the
+ * hook is gone, rounded up to the 3 decimals messages show.
+ */
+export function earliestZoomAt(scene: { start: number; speed: number }, hookSeconds: number, zoomInSeconds: number): number {
+  const exact = scene.start + scene.speed * (hookSeconds + zoomInSeconds);
+  return Math.ceil(exact * 1000 - 1e-6) / 1000;
+}
+
 export const PlanSchema = PlanObjectSchema.superRefine((plan, ctx) => {
   const add = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
@@ -404,6 +414,21 @@ export const PlanSchema = PlanObjectSchema.superRefine((plan, ctx) => {
     }
     if (plan.output.aspect !== "9:16") {
       add(["output", "aspect"], `"${plan.output.aspect}" is not allowed for a demo-reel; v1 allows only "9:16"`);
+    }
+    // The hook has no backing: no zoom in the first scene may start zooming in while it is shown.
+    const first = plan.scenes[0];
+    if (plan.hook && first) {
+      const zoomIn = durationSeconds("zoomIn");
+      const hold = plan.hook.holdSeconds;
+      (first.zooms ?? []).forEach((zoom, i) => {
+        const inStart = (zoom.at - first.start) / first.speed - zoomIn;
+        if (inStart < hold - EPS) {
+          add(
+            ["scenes", 0, "zooms", i, "at"],
+            `${n(zoom.at)} zooms in while the hook is on screen; use ${n(earliestZoomAt(first, hold, zoomIn))} or later, or remove the zoom`,
+          );
+        }
+      });
     }
   }
 
@@ -636,6 +661,19 @@ function run<T>(schema: z.ZodType<T>, input: unknown): ValidationResult<T> {
   if (result.success) return { ok: true, value: result.data };
   return { ok: false, errors: formatIssues(result.error.issues, input) };
 }
+
+// ---------------------------------------------------------------------------
+// Render props (not part of plan.json): staged files, set by `npm run reel`
+// ---------------------------------------------------------------------------
+
+/** File names under public/: one per source id, and the brand icon apart so ids can never clash with it. */
+export const MediaSchema = z
+  .object({
+    sources: z.record(z.string(), z.string()),
+    icon: z.string().optional(),
+  })
+  .strict();
+export type Media = z.output<typeof MediaSchema>;
 
 export function validatePlan(plan: unknown): ValidationResult<Plan> {
   return run<Plan>(PlanSchema, plan);

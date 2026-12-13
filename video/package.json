@@ -10,12 +10,15 @@
     "validate": "tsx src/validate-cli.ts",
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts",
-    "render": "remotion render src/index.ts"
+    "render": "remotion render src/index.ts",
+    "reel": "tsx src/reel-cli.ts"
   },
   "dependencies": {
+    "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",
     "@remotion/google-fonts": "4.0.549",
     "@remotion/layout-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "remotion": "4.0.549",

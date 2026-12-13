@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "format": "demo-reel",
+  "output": { "aspect": "9:16", "fps": 30, "maxSeconds": 30 },
+  "sources": {
+    "rec": { "path": "/fixtures/rec.mp4", "kind": "screen", "width": 1206, "height": 2622, "duration": 15.17, "hasAudio": true }
+  },
+  "hook": { "text": "One two three four five six seven", "holdSeconds": 2 },
+  "scenes": [
+    { "id": "s1", "source": "rec", "start": 3.6, "end": 6.2, "beat": "HOOK", "reason": "First part of the recording." },
+    {
+      "id": "s2", "source": "rec", "start": 7.8, "end": 10.2, "beat": "STEP", "reason": "Second part, with one zoom.",
+      "caption": { "text": "Second step caption", "emphasis": "Second" },
+      "zooms": [ { "at": 9.2, "hold": 0.8, "rect": { "x": 0.03, "y": 0.52, "w": 0.5, "h": 0.1 }, "scale": 1.8 } ]
+    },
+    {
+      "id": "s3", "source": "rec", "start": 10.2, "end": 12.0, "beat": "STEP", "reason": "Third part.",
+      "caption": { "text": "Third step caption", "emphasis": "Third" }
+    },
+    {
+      "id": "s4", "source": "rec", "start": 12.8, "end": 15.1, "beat": "PAYOFF", "reason": "Last part.",
+      "caption": { "text": "Payoff caption", "emphasis": "Payoff" }
+    }
+  ],
+  "captions": { "mode": "step" },
+  "audio": { "music": null, "keepSourceAudio": false, "sounds": true },
+  "endCard": { "headline": "Sample app", "cta": "Try it free", "seconds": 2.5 },
+  "credit": true
+}

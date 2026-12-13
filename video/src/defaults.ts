@@ -39,7 +39,8 @@ const demoReel: PlanInput = {
       beat: "HOOK",
       reason: "Opens on the skills heading scrolling into view, so the first frame is already moving.",
       caption: { text: "Every look is a full recipe", emphasis: "recipe" },
-      zooms: [{ at: 2.2, hold: 1.6, rect: { x: 0.05, y: 0.32, w: 0.9, h: 0.2 }, scale: 1.5 }],
+      // The zoom in starts once the hook (2 s) has gone: 1.0 + 2 + 0.8 = 3.8.
+      zooms: [{ at: 3.8, hold: 0.8, rect: { x: 0.05, y: 0.32, w: 0.9, h: 0.2 }, scale: 1.5 }],
     },
     {
       id: "s2",
