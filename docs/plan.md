@@ -77,7 +77,7 @@ State: done, review (handed in, being checked), ready, blocked.
 
 ## Waiting on Milan
 
-- Approve or change `docs/look-sheet-demo-reel.md`.
+- Approve or change `docs/look-sheet-demo-reel.md` and the Task 7 parts: Milan judges them on the first real DayXero render from Task 8.
 - Five test screen recordings: Noxium, DayXero and three other apps, in `testdata/`.
 - Email to Remotion asking for written confirmation that a paid template pack is allowed.
 - Which X account to grow.
