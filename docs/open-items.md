@@ -35,8 +35,14 @@ Found in `rec-02-real.mp4`, to carry into Task 8 and the planning step:
   shows it fails review.
 - The iPhone status bar and Dynamic Island (with the red recording dot) are
   recorded into the footage. Inside the generic phone frame this still reads as
-  a real phone model. Milan to decide whether screen recordings are cropped
-  below the status bar.
+  a real phone model. **Decided by Milan (13 Dec 2026): crop phone screen
+  recordings below the status bar.** Measured on `rec-02-real.mp4`: the island
+  ends at about y 152 and app content starts at about y 210 of 2622, so a crop
+  of 186 px (iOS's 62 pt top inset at 3x, 7.1% of the height) is the starting
+  value. For Task 8: other iPhones use other insets, so check every test
+  recording, and decide whether the footage reader measures it. Zoom rects stay
+  normalised to the full source frame, so the template must map them into the
+  cropped picture.
 - Variable frame rate: the template must play footage by timestamp, never by
   counting source frames.
 
