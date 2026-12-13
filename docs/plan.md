@@ -39,7 +39,7 @@ State: done, review (handed in, being checked), ready, blocked.
 | 4 | Landing page, checkout and unlock page | coder | built and reviewed; test purchase after deploy still due | A test purchase issues a key; the unlock page releases the download |
 | 5 | Zoom detector for recordings with no tap data | coder-hard | blocked: needs five test recordings | On five recordings, at least 8 in 10 proposed zoom regions are right against before and after stills |
 | 6 | Zoom and pan camera | coder | done; `ZoomPan.tsx` rendered and checked | Zooms chain without snapping |
-| 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | done (7a visual parts, 7b sound cues); stills await Milan, real sounds not yet added | Each part renders alone from sample data and follows the look sheet |
+| 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | done (7a visual parts, 7b sound cues); stills await Milan; whoosh and pop added, no music bed for now | Each part renders alone from sample data and follows the look sheet |
 | 8 | Screen demo reel template | coder-hard | after 5, 6, 7 | Five test recordings render with no hand edits and pass the look sheet |
 | 9 | Self-review step: one still per beat, checklist, loudness check | coder | after 8 | A planted fault, a caption over the key area, is caught and fixed |
 | 10 | Skill instructions for `/demo-reel` and `/brand-setup`, with install steps | coder, edited by reviewer | after 8 | A fresh Claude Code session installs and renders from the instructions alone |

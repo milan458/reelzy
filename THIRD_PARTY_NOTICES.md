@@ -31,3 +31,8 @@ The reviewer adds an entry before the work that uses it is merged.
 - `typescript` (Apache-2.0), `vitest` (MIT), `tsx` (MIT), `@types/node` (MIT),
   `@netlify/functions` (MIT, types only). No runtime dependencies. Fonts Inter
   and Inter Tight (SIL OFL) are loaded from Google Fonts by the landing page.
+
+## Assets made for this kit
+
+- `video/public/sounds/whoosh.wav`, `video/public/sounds/pop.wav`: synthesised
+  with ffmpeg for reelzy, CC0. How they were made: `docs/assets.md`.
