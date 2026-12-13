@@ -18,6 +18,30 @@ file yet (the placeholder draws labels only). Before release, defaults must use
 a sample that ships with the kit, or the templates must show a clear message
 when a source file is missing. Settle together with the item above.
 
+## Test recordings
+
+Kept in `testdata/` (ignored by git; they show personal names and app IDs, so
+they never leave the machine).
+
+| File | App | Notes |
+| --- | --- | --- |
+| `rec-01-iphone-web.mp4` | none | Synthetic ffmpeg test pattern, 1206 x 2622 HEVC, 16.34 s, tone audio. Stand-in for the integration test only |
+| `rec-02-real.mp4` | DayXero | 1206 x 2622 HEVC, 15.17 s, silent audio track, variable frame rate (about 53 fps average). Splash, "One week free" milestone with a counter, Today screen, scroll, Program tab "Prep week" |
+
+Found in `rec-02-real.mp4`, to carry into Task 8 and the planning step:
+
+- A Superwall "Test Mode Active" debug sheet is on screen at about 2 to 3 s,
+  showing the bundle ID and alias ID. Planning must trim it out; a render that
+  shows it fails review.
+- The iPhone status bar and Dynamic Island (with the red recording dot) are
+  recorded into the footage. Inside the generic phone frame this still reads as
+  a real phone model. Milan to decide whether screen recordings are cropped
+  below the status bar.
+- Variable frame rate: the template must play footage by timestamp, never by
+  counting source frames.
+
+Four more recordings are still needed for Tasks 5 and 8.
+
 ## Checks still due on a Mac
 
 - Real whisper.cpp transcription. Checked on 12 Dec 2026 in the cloud
