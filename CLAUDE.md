@@ -1,4 +1,4 @@
-# Video kit (working name)
+# reelzy (working name)
 
 A Claude skill pack that turns an indie developer's screen recordings into
 launch videos and Reels, rendered on the user's own computer. Claude writes a
@@ -90,7 +90,8 @@ in `docs/open-items.md`:
 
 - Launch formats: Screen demo reel (free), Launch teaser, Feature walkthrough,
   App Store preview. Talking head comes later.
-- Product name: not chosen. The landing page waits for it.
+- Product name: reelzy (working name, lower case). Sales site on Netlify,
+  payments and licence keys through Dodo Payments under a `reelzy` brand.
 - The zoom detector is tried first with ffmpeg and plain code; OpenCV is the
   fallback only if accuracy is short.
 - Remotion is an accepted dependency. Buyers at companies of four or more need

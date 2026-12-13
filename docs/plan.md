@@ -36,7 +36,7 @@ State: done, review (handed in, being checked), ready, blocked.
 | 1 | Plan and brand file format; look sheet for the Screen demo reel | Reviewer | done; look sheet awaits Milan's approval | Format covers trims, zooms, captions, audio, output size |
 | 2 | Project scaffold with validation, motion and theme data | coder | done; renders (cloud workspace) | A sample plan renders a placeholder video in 9:16 |
 | 3 | Footage reader: facts, sampled frames, transcript wrapper | coder | done; flags checked against whisper.cpp, a speech run still due | Three test recordings each produce frames and a word-timed transcript |
-| 4 | Landing page, checkout and unlock page | coder | blocked: needs the product name and a Dodo Payments account | A test purchase issues a key; the unlock page releases the download |
+| 4 | Landing page, checkout and unlock page | coder | in progress: Netlify, new `reelzy` Dodo brand, reelzy.netlify.app | A test purchase issues a key; the unlock page releases the download |
 | 5 | Zoom detector for recordings with no tap data | coder-hard | blocked: needs five test recordings | On five recordings, at least 8 in 10 proposed zoom regions are right against before and after stills |
 | 6 | Zoom and pan camera | coder | done; `ZoomPan.tsx` rendered and checked | Zooms chain without snapping |
 | 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | 7a visual parts done, stills await Milan; 7b sound cues ready | Each part renders alone from sample data and follows the look sheet |
@@ -65,11 +65,16 @@ State: done, review (handed in, being checked), ready, blocked.
 | 20 | Affiliate links | coder | A tracked link credits a test sale |
 | 21 | Price review and stop-rule check | Milan and reviewer | The decision is recorded |
 
+## Decided by Milan (13 Dec 2026)
+
+- Working product name: **reelzy** (lower case).
+- Dodo Payments approved: checkout under a new `reelzy` brand, test mode first.
+- Site hosted on Netlify at a free subdomain (reelzy.netlify.app) for now.
+- Phone screen recordings are cropped below the status bar.
+
 ## Waiting on Milan
 
 - Approve or change `docs/look-sheet-demo-reel.md`.
 - Five test screen recordings: Noxium, DayXero and three other apps, in `testdata/`.
-- Product name.
-- Dodo Payments account.
 - Email to Remotion asking for written confirmation that a paid template pack is allowed.
 - Which X account to grow.
