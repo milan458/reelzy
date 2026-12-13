@@ -36,7 +36,7 @@ State: done, review (handed in, being checked), ready, blocked.
 | 1 | Plan and brand file format; look sheet for the Screen demo reel | Reviewer | done; look sheet awaits Milan's approval | Format covers trims, zooms, captions, audio, output size |
 | 2 | Project scaffold with validation, motion and theme data | coder | done; renders (cloud workspace) | A sample plan renders a placeholder video in 9:16 |
 | 3 | Footage reader: facts, sampled frames, transcript wrapper | coder | done; flags checked against whisper.cpp, a speech run still due | Three test recordings each produce frames and a word-timed transcript |
-| 4 | Landing page, checkout and unlock page | coder | in progress: Netlify, new `reelzy` Dodo brand, reelzy.netlify.app | A test purchase issues a key; the unlock page releases the download |
+| 4 | Landing page, checkout and unlock page | coder | built and reviewed; test purchase after deploy still due | A test purchase issues a key; the unlock page releases the download |
 | 5 | Zoom detector for recordings with no tap data | coder-hard | blocked: needs five test recordings | On five recordings, at least 8 in 10 proposed zoom regions are right against before and after stills |
 | 6 | Zoom and pan camera | coder | done; `ZoomPan.tsx` rendered and checked | Zooms chain without snapping |
 | 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | done (7a visual parts, 7b sound cues); stills await Milan, real sounds not yet added | Each part renders alone from sample data and follows the look sheet |

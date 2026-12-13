@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your reelzy key</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="unlock">
+  <header class="top wrap"><a class="brand" href="/">reelzy</a></header>
+  <main class="narrow">
+    <h1 id="title">Checking your payment</h1>
+    <p id="status" role="status">One moment. This takes a few seconds.</p>
+
+    <div id="result" hidden>
+      <code id="key" class="keybox"></code>
+      <div class="row">
+        <button type="button" class="copy" id="copy">Copy</button>
+        <span id="copied" role="status"></span>
+      </div>
+      <p>We have also emailed this key to you.</p>
+      <div id="ready" hidden>
+        <button type="button" class="button" id="download">Download</button>
+        <p class="message" id="download-message" role="status"></p>
+      </div>
+      <p id="held" hidden>Your pack unlocks on 27 Dec 2026. Use this key on the <a href="/download.html">download page</a>.</p>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

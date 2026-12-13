@@ -109,3 +109,23 @@ nothing in the project changes. Not expected on a Mac.
 - Footage reader end-to-end test passes on a synthetic HEVC stand-in for
   `testdata/rec-01-iphone-web.mp4` (1206 x 2622, 16.34 s, with audio). Real
   recordings from Milan are still needed for Task 5.
+
+## Task 4 sales site
+
+- No support email yet. The landing page says "Email us for a full refund" and
+  some unlock and download errors say "Email us", with no address. Milan to give
+  one; it also goes into the Dodo `reelzy` brand's support email.
+- The end-to-end purchase is untested: the hosted checkout and `*.netlify.app`
+  are blocked in the cloud workspace. After deploy, one Dodo test-card purchase
+  must show the key on the unlock page; then download with `PACK_AVAILABLE`
+  unset (expect 409) and `true` (expect the placeholder zip, which also proves
+  Netlify bundles `private/reelzy-pack.zip`).
+- The unlock page shows a key to anyone holding the payment id. Payment ids are
+  long and random and only reach the buyer, and Dodo emails the key anyway, so
+  this is accepted for the presale. If it matters later: show the key once, or
+  also require the checkout session id.
+- The download check pages through the product's licence grants (up to 2,000).
+  Fine for the presale; needs a better lookup at higher volume.
+- Possible polish for Milan to judge: a second buy button under "Founder pack".
+- Dodo test-mode ids are in `site/dodo.test.json`. Live mode needs
+  `DODO_ENV=live npm run setup-dodo` with the live key, run by Milan.
