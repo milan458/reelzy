@@ -129,3 +129,12 @@ nothing in the project changes. Not expected on a Mac.
 - Possible polish for Milan to judge: a second buy button under "Founder pack".
 - Dodo test-mode ids are in `site/dodo.test.json`. Live mode needs
   `DODO_ENV=live npm run setup-dodo` with the live key, run by Milan.
+- Deployed 13 Dec 2026 to Netlify project `reelzy-wg7h`
+  (https://reelzy-wg7h.netlify.app; the name `reelzy` was taken). Settings
+  set: `DODO_ENV=test`, `DODO_PRODUCT_ID`. Milan sets `DODO_API_KEY` (his Dodo
+  test key, marked secret) in the Netlify UI. The Dodo brand URL was updated to
+  the real address; `site/scripts/setup-dodo.ts` still names
+  `https://reelzy.netlify.app` for new brands, so fix that before running it
+  in live mode.
+- The Netlify team requires a team login to view every project, so the site is
+  private. Good while in test mode; must be made public before the presale.
