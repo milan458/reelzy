@@ -12,11 +12,10 @@ import { soundCues } from "../parts/sound";
 import type { Brand, Media, Plan } from "../schema";
 import { themeFromBrand } from "../theme";
 import {
-  cutSettleScale,
   demoReelTimeline,
   notStagedLine,
-  phoneLayerTransform,
-  sceneCameraAt,
+  phoneLayerCopies,
+  phoneLayerSamples,
   showsCredit,
   soundResolver,
   sourceLayout,
@@ -40,7 +39,14 @@ const NotStaged: React.FC<{ sourceId: string }> = ({ sourceId }) => (
   </AbsoluteFill>
 );
 
-/** One scene: the phone with its recording, moved as one layer by the camera and the cut settle. */
+/**
+ * One scene: the phone with its recording, moved as one layer by the camera and the cut settle.
+ * During zoom and pan frames the layer is drawn once per motion-blur sample, earliest first, the
+ * i-th copy at opacity 1/i ("over" compositing then weights every copy equally). Only the first
+ * copy draws the drop shadow and may carry the source audio; it keeps the same key and parent on
+ * every frame, so it is never remounted. Without blur the layer is drawn once, with no opacity.
+ * Every copy plays the same source time.
+ */
 const ScenePhone: React.FC<{ timing: SceneTiming; source: Source; src: string | null; keepAudio: boolean }> = ({
   timing,
   source,
@@ -50,31 +56,40 @@ const ScenePhone: React.FC<{ timing: SceneTiming; source: Source; src: string | 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const layout = sourceLayout(source);
-  const t = phoneLayerTransform(sceneCameraAt(timing, frame, fps), cutSettleScale(timing.index, frame, fps), layout);
+  const copies = phoneLayerCopies(phoneLayerSamples(timing, frame, fps, layout));
   return (
-    <AbsoluteFill
-      style={{ transformOrigin: "0 0", transform: `translate(${t.translateX}px, ${t.translateY}px) scale(${t.scale})` }}
-    >
-      <DeviceFrame sourceWidth={source.width} sourceHeight={layout.croppedHeight}>
-        {src ? (
-          <OffthreadVideo
-            src={src}
-            trimBefore={timing.trimBefore}
-            playbackRate={timing.playbackRate}
-            muted={!keepAudio}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: layout.video.top,
-              width: layout.video.width,
-              height: layout.video.height,
-            }}
-          />
-        ) : (
-          <NotStaged sourceId={timing.scene.source} />
-        )}
-      </DeviceFrame>
-    </AbsoluteFill>
+    <>
+      {copies.map(({ key, transform: t, opacity, shadow, audio }) => (
+        <AbsoluteFill
+          key={key}
+          style={{
+            transformOrigin: "0 0",
+            transform: `translate(${t.translateX}px, ${t.translateY}px) scale(${t.scale})`,
+            ...(opacity === null ? {} : { opacity }),
+          }}
+        >
+          <DeviceFrame sourceWidth={source.width} sourceHeight={layout.croppedHeight} shadow={shadow}>
+            {src ? (
+              <OffthreadVideo
+                src={src}
+                trimBefore={timing.trimBefore}
+                playbackRate={timing.playbackRate}
+                muted={!audio || !keepAudio}
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: layout.video.top,
+                  width: layout.video.width,
+                  height: layout.video.height,
+                }}
+              />
+            ) : (
+              <NotStaged sourceId={timing.scene.source} />
+            )}
+          </DeviceFrame>
+        </AbsoluteFill>
+      ))}
+    </>
   );
 };
 

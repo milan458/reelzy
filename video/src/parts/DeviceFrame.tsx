@@ -18,12 +18,16 @@ export function phoneGeometry(sourceWidth: number, sourceHeight: number): PhoneG
   };
 }
 
-/** A generic phone: plain rounded body, bezel and screen. No notch, island or buttons. */
+/**
+ * A generic phone: plain rounded body, bezel and screen. No notch, island or buttons.
+ * `shadow` (default true) draws the drop shadow; false leaves it off.
+ */
 export const DeviceFrame: React.FC<{
   sourceWidth: number;
   sourceHeight: number;
+  shadow?: boolean;
   children?: React.ReactNode;
-}> = ({ sourceWidth, sourceHeight, children }) => {
+}> = ({ sourceWidth, sourceHeight, shadow: withShadow = true, children }) => {
   const { outer, screen } = phoneGeometry(sourceWidth, sourceHeight);
   const { body, outerRadius, screenRadius, shadow, bezel } = LAYOUT.phone;
   return (
@@ -36,7 +40,7 @@ export const DeviceFrame: React.FC<{
         height: outer.height,
         borderRadius: outerRadius,
         backgroundColor: body,
-        boxShadow: shadow,
+        ...(withShadow ? { boxShadow: shadow } : {}),
       }}
     >
       <div

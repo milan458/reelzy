@@ -145,8 +145,25 @@ nothing in the project changes. Not expected on a Mac.
   `npm run reel -- <plan> <brand> out/x.mp4` (or `out/x.png --frame=N`). It
   links sources into `video/public/.staged/` for the run, removes them after,
   and sweeps runs older than an hour. A render takes about 50 s for 11.6 s here.
-- Not built yet: motion blur on the phone layer during zoom and pan (look
-  sheet). Planned as a follow-up once Milan has judged the motion.
+- Motion blur (Task 8c) is built. The phone layer is drawn once per sample
+  over a half-frame shutter, with 4 to 24 samples by travel (about 3 px
+  apart). It uses "over" compositing at opacity 1/i, so every copy weighs
+  the same, and the shadow is drawn once. Frames without camera movement are
+  pixel-identical to before. On DayXero it blurs 21 frames and adds about
+  11 s to a 54 s render. Known limits, to judge on playback:
+  - On a zoom-out the phone's outer edge stays hard at the earliest
+    position, and the smear runs inward, because the first copy is opaque.
+    On a zoom-in the edge fades outward.
+  - On the fastest frame (145, capped at 24 samples, 5.4 px apart), small
+    text shows as a fine comb, not a clean smear.
+  - The phone's one-pixel anti-aliased outline gets slightly darker where
+    copies stack. Not visible in stills.
+  - Two rounds were rejected on the way. Round 1 stacked the shadow, which
+    darkened a halo around the phone. Round 2 used plus-lighter averaging,
+    whose 8-bit alpha rounding turned the screen yellow at high sample
+    counts.
+  - Untested: `keepSourceAudio: true` across blurred frames (copy 0 carries
+    the audio and is never remounted), and Studio preview speed.
 - Not rendered yet: `keepSourceAudio: true`, a music bed, macOS, Windows (the
   copy fallback on a real Windows disk).
 - Plan rule 7 (no zoom under the hook) came from the first render; the example

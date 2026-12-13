@@ -1,6 +1,6 @@
 // Pure timing and geometry for the Screen demo reel (docs/look-sheet-demo-reel.md).
 // No React. The DemoReel component only reads what this module computes.
-import { buildSceneCamera, cameraAt, zoomInStarts } from "../camera/camera";
+import { buildSceneCamera, cameraAt, isCameraMoving, zoomInStarts } from "../camera/camera";
 import type { CameraState, CameraTimeline, CameraZoom } from "../camera/camera";
 import { MOTION_DISTANCES, durationFrames, secondsToFrames } from "../motion";
 import { progress } from "../parts/anim";
@@ -331,6 +331,120 @@ export function showsCredit(plan: Pick<Plan, "credit">): boolean {
 /** Camera state of a scene at a scene-local frame. */
 export function sceneCameraAt(scene: SceneTiming, localFrame: number, fps: number): CameraState {
   return cameraAt(scene.camera, localFrame / fps);
+}
+
+// ---------------------------------------------------------------------------
+// Motion blur on the phone layer
+// ---------------------------------------------------------------------------
+// The camera is analytic, so blur is made by drawing the phone layer several times at camera
+// states sampled across a shutter window that ends on the frame itself, and averaging the copies.
+// Only zoom and pan frames blur (look sheet: "Motion blur is applied to the phone layer only, and
+// only during zoom and pan frames"); the cut settle never adds blur of its own.
+
+/**
+ * Shutter settings for the phone layer. `shutterFrames` is in composition frames. On a blurred
+ * frame the sample count grows with the move so neighbouring copies sit about `maxStepPx` apart,
+ * within `minSamples` to `maxSamples`.
+ */
+export const MOTION_BLUR = { maxStepPx: 3, minSamples: 4, maxSamples: 24, shutterFrames: 0.5, minTravelPx: 1 } as const;
+
+export interface PhoneLayerSample {
+  transform: LayerTransform;
+  opacity: number;
+}
+
+const SCREEN_CORNERS = [
+  [0, 0],
+  [1, 0],
+  [0, 1],
+  [1, 1],
+] as const;
+
+/** Largest distance any corner of the phone screen moves between two layer transforms (canvas px). */
+export function screenCornerTravel(a: LayerTransform, b: LayerTransform, layout: SourceLayout): number {
+  let most = 0;
+  for (const [u, v] of SCREEN_CORNERS) {
+    const p = restPoint(layout, u, v);
+    const pa = applyTransform(a, p);
+    const pb = applyTransform(b, p);
+    most = Math.max(most, Math.hypot(pb.x - pa.x, pb.y - pa.y));
+  }
+  return most;
+}
+
+/** Number of copies for a blurred frame whose screen corners travel `travelPx` across the shutter. */
+export function blurSampleCount(travelPx: number): number {
+  const { maxStepPx, minSamples, maxSamples } = MOTION_BLUR;
+  return Math.min(maxSamples, Math.max(minSamples, Math.ceil(travelPx / maxStepPx) + 1));
+}
+
+/**
+ * Scene-local times (seconds) of `count` shutter samples for a frame, spread evenly from
+ * `localFrame - shutterFrames` to `localFrame`, both ends included. The window start is clamped
+ * to 0; the last time is exactly `localFrame / fps`.
+ */
+export function shutterSampleTimes(localFrame: number, fps: number, count: number): number[] {
+  const end = localFrame / fps;
+  const start = Math.max(0, (localFrame - MOTION_BLUR.shutterFrames) / fps);
+  if (count <= 1) return [end];
+  return Array.from({ length: count }, (_, k) => (k === count - 1 ? end : start + ((end - start) * k) / (count - 1)));
+}
+
+/**
+ * The phone-layer copies to draw at a scene-local frame, in draw order. Without blur: one copy,
+ * the frame's own transform at opacity 1. With blur: n copies (blurSampleCount of the largest
+ * screen-corner travel across the shutter) spread evenly over the window, earliest first; the last
+ * is the frame's own transform. The i-th drawn copy (1-based) has opacity 1 / i, so under "over"
+ * compositing every copy ends up with weight 1 / n. Every copy uses the cut-settle value of
+ * `localFrame`.
+ */
+export function phoneLayerSamples(
+  timing: Pick<SceneTiming, "index" | "camera">,
+  localFrame: number,
+  fps: number,
+  layout: SourceLayout,
+): PhoneLayerSample[] {
+  const settle = cutSettleScale(timing.index, localFrame, fps);
+  const end = localFrame / fps;
+  const own = phoneLayerTransform(cameraAt(timing.camera, end), settle, layout);
+  const start = shutterSampleTimes(localFrame, fps, 2)[0]!;
+  const moving = isCameraMoving(timing.camera, end) || isCameraMoving(timing.camera, start);
+  if (!moving) return [{ transform: own, opacity: 1 }];
+  const first = phoneLayerTransform(cameraAt(timing.camera, start), settle, layout);
+  const travel = screenCornerTravel(first, own, layout);
+  if (travel < MOTION_BLUR.minTravelPx) return [{ transform: own, opacity: 1 }];
+
+  const n = blurSampleCount(travel);
+  const times = shutterSampleTimes(localFrame, fps, n);
+  return times.map((t, k) => ({
+    transform: k === n - 1 ? own : phoneLayerTransform(cameraAt(timing.camera, t), settle, layout),
+    opacity: 1 / (k + 1),
+  }));
+}
+
+/** How the template draws one phone-layer copy. */
+export interface PhoneLayerCopy {
+  /** React key; copy 0 keeps key 0 on every frame, so it is never remounted. */
+  key: number;
+  transform: LayerTransform;
+  /** Opacity style, or null for no opacity style (the single copy of a frame without blur). */
+  opacity: number | null;
+  /** Only copy 0 draws the drop shadow, so the shadow is never stacked. */
+  shadow: boolean;
+  /** Only copy 0 may carry the source audio. */
+  audio: boolean;
+}
+
+/** Per-copy drawing props for the samples phoneLayerSamples returns, in draw order. */
+export function phoneLayerCopies(samples: readonly PhoneLayerSample[]): PhoneLayerCopy[] {
+  const blurred = samples.length > 1;
+  return samples.map((s, i) => ({
+    key: i,
+    transform: s.transform,
+    opacity: blurred ? s.opacity : null,
+    shadow: i === 0,
+    audio: i === 0,
+  }));
 }
 
 // ---------------------------------------------------------------------------

@@ -40,7 +40,7 @@ State: done, review (handed in, being checked), ready, blocked.
 | 5 | Zoom detector for recordings with no tap data | coder-hard | blocked: needs five test recordings | On five recordings, at least 8 in 10 proposed zoom regions are right against before and after stills |
 | 6 | Zoom and pan camera | coder | done; `ZoomPan.tsx` rendered and checked | Zooms chain without snapping |
 | 7 | Kit of parts: device frame, captions, hook title, end card, music and sound cues | coder | done (7a visual parts, 7b sound cues); stills await Milan; whoosh and pop added, no music bed for now | Each part renders alone from sample data and follows the look sheet |
-| 8 | Screen demo reel template | coder-hard | done on one recording (DayXero), motion approved by Milan; motion blur in progress (8c); the rest of the look awaits Milan | Five test recordings render with no hand edits and pass the look sheet (one for now; the other four when they arrive) |
+| 8 | Screen demo reel template | coder-hard | done on one recording (DayXero), motion approved by Milan; motion blur done and reviewed (8c); the rest of the look awaits Milan | Five test recordings render with no hand edits and pass the look sheet (one for now; the other four when they arrive) |
 | 9 | Self-review step: one still per beat, checklist, loudness check | coder | after 8 | A planted fault, a caption over the key area, is caught and fixed |
 | 10 | Skill instructions for `/demo-reel` and `/brand-setup`, with install steps | coder, edited by reviewer | after 8 | A fresh Claude Code session installs and renders from the instructions alone |
 | 11 | Install test on a clean Windows machine and an older Mac | Milan | after 10 | Both render the sample, or the limits are stated on the page |
