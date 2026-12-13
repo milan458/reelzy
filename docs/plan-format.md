@@ -129,6 +129,11 @@ Levels, ducking and final loudness are fixed in the template.
    with `scale` above 1.5.
 6. A plan is rendered only by the template named in its `format`. Rendering a
    plan with another template fails with a message naming both.
+7. `demo-reel`: no zoom in the first scene starts zooming in while the hook is
+   on screen. In output seconds, `(at - start) / speed` minus the template's
+   zoom-in time (0.8 s) must be at least `hook.holdSeconds`. The hook is an
+   establishing shot: the phone stays unzoomed under it. (Added 13 Dec 2026
+   after the first real render, where a zoom pushed the phone under the hook.)
 
 Each failed rule reports the path to the bad value and the rule in plain
 words, for example: `scenes[2].zooms[0].at: 14.2 is after the scene ends (12.5)`.
