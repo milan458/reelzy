@@ -83,8 +83,8 @@ sheet left open, all starting values:
   colours contrasts more with the accent (dark text on the sample purple).
 - With no brand icon, the end card draws an accent square with the name's
   first letter.
-- Credit line text is a placeholder, "Edited with Video Kit", until the product
-  has a name (`CREDIT_TEXT` in `video/src/parts/EndCard.tsx`).
+- Credit line text is "Edited with reelzy"
+  (`CREDIT_TEXT` in `video/src/parts/EndCard.tsx`).
 - A font that lacks a weight renders at its nearest real weight (Bebas Neue and
   Instrument Serif at 400), never a browser-faked bold.
 

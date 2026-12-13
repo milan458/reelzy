@@ -8,8 +8,8 @@ import { resolvedWeight, useBrandFonts } from "./fonts";
 import { makeMeasure } from "./measure";
 import { ctaTextColor, endCardTimings } from "./timing";
 
-/** The product has no name yet. */
-export const CREDIT_TEXT = "Edited with Video Kit";
+/** Credit line shown on the end card when the plan sets `credit`. */
+export const CREDIT_TEXT = "Edited with reelzy";
 
 const ICON_SIZE = 220;
 const ICON_RADIUS = 48;
